@@ -1,0 +1,32 @@
+name: Build Flutter Web
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Reassemble source archive
+        run: cat BASE_ZAVIERA_ENGINE.zip.part-* > BASE_ZAVIERA_ENGINE.zip
+      - name: Extract project
+        run: unzip -q BASE_ZAVIERA_ENGINE.zip
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.32.0
+          channel: stable
+      - name: Get dependencies
+        working-directory: project
+        run: flutter pub get
+      - name: Build web
+        working-directory: project
+        run: flutter build web --release
+      - name: Upload web artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: project/build/web
