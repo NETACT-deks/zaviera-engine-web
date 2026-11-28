@@ -21,7 +21,8 @@ jobs:
           flutter-version: 3.50.1
           channel: stable
       - name: Patch web-compatible dependencies
-        run: sed -i 's/font_awesome_flutter: \^10.7.0/font_awesome_flutter: 10.7.0/' project/pubspec.yaml
+        run: |
+          sed -i 's/font_awesome_flutter: \^10.7.0/font_awesome_flutter: 10.7.0/' project/pubspec.yaml
       - name: Get dependencies
         working-directory: project
         run: flutter pub get
