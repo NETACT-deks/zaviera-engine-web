@@ -18,7 +18,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.50.1
+          flutter-version: 3.32.1
           channel: stable
       - name: Patch web-compatible dependencies
         run: |
@@ -28,7 +28,7 @@ jobs:
         run: flutter pub get
       - name: Build web
         working-directory: project
-        run: flutter build web --release --no-wasm-dry-run
+        run: flutter build web --release
       - name: Upload web artifact
         uses: actions/upload-pages-artifact@v3
         with:
